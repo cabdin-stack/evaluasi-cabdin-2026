@@ -113,7 +113,7 @@ th,td{border:1px solid var(--b);padding:5px 7px;text-align:left}th{background:#e
 <p style="font-size:.78rem">Tip: buat sheet <b>Master_Sekolah</b> (kolom: NPSN, Nama, Jenjang, Status, Kabupaten) berisi seluruh sekolah agar daftar "Belum mengisi" muncul.</p></div>
 
 <div class="card"><h2>Daftar Realisasi Anggaran 2025 &amp; 2026 per Sekolah (Per Bantuan)</h2>
-<p style="font-size:.8rem;margin:0 0 8px;color:#475569">Catatan: Realisasi anggaran tahun 2026 sementara sampai dengan bulan <b>Oktober 2026</b>. Klik kartu indikator di bawah atau pilih filter untuk menyaring pagu penerimaan tertentu.</p>
+<p style="font-size:.8rem;margin:0 0 8px;color:#475569">Catatan: Realisasi anggaran tahun 2026 sementara sampai dengan bulan <b>November 2026</b>. Klik kartu indikator di bawah atau pilih filter untuk menyaring pagu penerimaan tertentu.</p>
 <div id="angKpi" class="ang-kpis"></div>
 <div class="tw" style="margin-bottom:12px"><table id="tangJenj"></table></div>
 <div class="bar">
@@ -415,7 +415,7 @@ function renderAngSekolah(){
       if(p||rl){if(ov)anom++;else{tp+=p;tr+=rl}}
     });
     const pct=tp?(tr/tp*100):0,col=pct>=80?'#16a34a':(pct>=50?'#d97706':'#dc2626');
-    const lblYr=kYr==='25'?'2025':'2026 s.d. Okt';
+    const lblYr=kYr==='25'?'2025':'2026 s.d. Nov';
     const nLbl=ay==='both'?`2025: ${n25} · 2026: ${n26}`:(ay==='2025'?`${n25} lembaga`:`${n26} lembaga`);
     return `<div class="ang-k${ab===c?' on':''}" onclick="pickAngBantuan('${esc(c).replace(/'/g,"\\'")}')">
       <div class="ak-h"><span>${esc(c)}</span><span style="font-size:.7rem;color:#1d4ed8;background:#dbeafe;padding:1px 7px;border-radius:99px;font-weight:700">${nLbl}</span></div>
@@ -434,7 +434,7 @@ function renderAngSekolah(){
   const h1=`<tr><th rowspan="2">No</th><th rowspan="2">NPSN</th><th rowspan="2">Sekolah</th><th rowspan="2">Jenjang</th><th rowspan="2">Status</th><th rowspan="2">Kabupaten</th>`+
     viewCols.map(c=>`<th colspan="${span}" style="text-align:center;border-left:2px solid #93c5fd">${esc(c)}</th>`).join('')+
     (ab?'':`<th colspan="${span}" style="text-align:center;border-left:2px solid #1d4ed8;background:#dbeafe">TOTAL SEKOLAH</th>`)+`</tr>`;
-  const subH=(show25?'<th>Pagu 25</th><th>Real 25</th><th>% 25</th>':'')+(show26?'<th>Pagu 26</th><th>Real 26 (s.d. Okt)</th><th>% 26</th>':'');
+  const subH=(show25?'<th>Pagu 25</th><th>Real 25</th><th>% 25</th>':'')+(show26?'<th>Pagu 26</th><th>Real 26 (s.d. Nov)</th><th>% 26</th>':'');
   const h2=`<tr>${viewCols.map(()=>subH).join('')}${ab?'':subH}</tr>`;
   const totCol={};viewCols.forEach(c=>totCol[c]={p25:0,r25:0,p26:0,r26:0});
   const totAll={p25:0,r25:0,p26:0,r26:0};
@@ -541,7 +541,7 @@ function kpi(){
   const nas26=pr26.filter(r=>r.tingkat==='Nasional'||r.tingkat==='Internasional').length;
   const pen=countPenerimaBantuan();
   const K=[[sudah+(hasMaster?' / '+tot:''),'Sekolah sudah mengisi'+(luarCount?` (+${luarCount} di luar Master)`:'')],[siswa.toLocaleString('id-ID'),'Total siswa (2026)'],[guru.toLocaleString('id-ID'),'Total guru (2026)'],
-   [pr26.length,'Prestasi 2026'+(pr25?` (+${pr25} di 2025)`:'')],[nas26,'Prestasi Nas/Int (2026)'],[tp?(tr/tp*100).toFixed(1)+'%':'-','Realisasi anggaran 2026 s.d. Okt'+(badAng?` (${badAng} anomali dikecualikan)`:'')],
+   [pr26.length,'Prestasi 2026'+(pr25?` (+${pr25} di 2025)`:'')],[nas26,'Prestasi Nas/Int (2026)'],[tp?(tr/tp*100).toFixed(1)+'%':'-','Realisasi anggaran 2026 s.d. Nov'+(badAng?` (${badAng} anomali dikecualikan)`:'')],
    [pen.bosp25+' / '+pen.bosp26,'Penerima BOSP+BOSkinerja (2025 / 2026)'],[pen.bpopp25+' / '+pen.bpopp26,'Penerima BPOPP (2025 / 2026)'],[pen.revit25+' / '+pen.revit26,'Penerima Revitalisasi (2025 / 2026)']];
   $('kpi').innerHTML=K.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
 }
@@ -568,7 +568,7 @@ function charts_(){
   const ang=validAng(g('02_Anggaran_Rinci')),src={};
   ang.forEach(r=>{const k=r.sumber||'-';const o=src[k]||(src[k]={p:0,r:0});o.p+=num(r.pagu);o.r+=num(r.realisasi)});
   const sk=Object.keys(src);
-  mk('Pagu vs Realisasi Anggaran 2026 (s.d. Okt) per Sumber (Rp)','bar',sk.map(k=>k+' ('+(src[k].p?(src[k].r/src[k].p*100).toFixed(0):0)+'%)'),[
+  mk('Pagu vs Realisasi Anggaran 2026 (s.d. Nov) per Sumber (Rp)','bar',sk.map(k=>k+' ('+(src[k].p?(src[k].r/src[k].p*100).toFixed(0):0)+'%)'),[
     {label:'Pagu',data:sk.map(k=>src[k].p),backgroundColor:'#93c5fd'},{label:'Realisasi',data:sk.map(k=>src[k].r),backgroundColor:COL[1]}]);
   // 4 prestasi per tingkat
   const pr=g('06_Prestasi'),T=['Kabupaten','Provinsi','Nasional','Internasional'],ct=cnt(pr,r=>r.tingkat);
@@ -834,7 +834,7 @@ function printRekapCabdin(mode='lengkap'){
   const pctIsi=totMaster?(sudahMaster/totMaster*100):0;
 
   // Tangkap 4 grafik utama dari dashboard sebagai gambar tajam untuk PDF
-  const chartTitles=['Sekolah Mengisi per Jenjang','Jumlah Siswa & Guru per Jenjang (2026)','Pagu vs Realisasi Anggaran 2026 (s.d. Okt)','Indikator Utama (Corong Prestasi)'];
+  const chartTitles=['Sekolah Mengisi per Jenjang','Jumlah Siswa & Guru per Jenjang (2026)','Pagu vs Realisasi Anggaran 2026 (s.d. Nov)','Indikator Utama (Corong Prestasi)'];
   const chartIdxs=[0,1,2,5];
   const chartImgs=chartIdxs.map((idx,i)=>{
     const c=charts[idx];
@@ -958,13 +958,13 @@ tr,.note-item,.card3>div,.kpis>div,.pcard,.sig-box{break-inside:avoid;page-break
   <div><b>${sudahMaster}${hasMaster?' / '+totMaster:''}</b><span>Sekolah Mengisi</span></div>
   <div><b>${totSiswa26.toLocaleString('id-ID')}</b><span>Total Siswa 2026</span></div>
   <div><b>${totGuru26.toLocaleString('id-ID')}</b><span>Total Guru 2026</span></div>
-  <div><b>${totP?pctAng.toFixed(1)+'%':'-'}</b><span>Realisasi (s.d. Okt)</span></div>
+  <div><b>${totP?pctAng.toFixed(1)+'%':'-'}</b><span>Realisasi (s.d. Nov)</span></div>
   <div><b>${pr.length}</b><span>Prestasi Tercatat</span></div>
 </div>
 
 <div class="pgrid">
   <div class="pcard"><div class="ph"><span>Capaian Partisipasi Pengisian Sekolah</span><span>${pctIsi.toFixed(1)}% (${sudahMaster}/${totMaster})</span></div><div class="pbar"><i style="width:${Math.min(100,pctIsi)}%;background:#1d4ed8"></i></div></div>
-  <div class="pcard"><div class="ph"><span>Serapan Anggaran 2026 (s.d. Oktober)</span><span>${totP?pctAng.toFixed(1)+'%':'-'}</span></div><div class="pbar"><i style="width:${Math.min(100,pctAng)}%;background:${pctAng>=80?'#16a34a':(pctAng>=50?'#f59e0b':'#dc2626')}"></i></div></div>
+  <div class="pcard"><div class="ph"><span>Serapan Anggaran 2026 (s.d. November)</span><span>${totP?pctAng.toFixed(1)+'%':'-'}</span></div><div class="pbar"><i style="width:${Math.min(100,pctAng)}%;background:${pctAng>=80?'#16a34a':(pctAng>=50?'#f59e0b':'#dc2626')}"></i></div></div>
 </div>
 
 ${chartImgs?`<div class="cgrid">${chartImgs}</div>`:''}
@@ -995,8 +995,8 @@ ${noteBlock(prof,'kebutuhan','Peta Kebutuhan & Pemerataan Layanan')}
 ${secHdr('02','ANGGARAN DAN TATA KELOLA')}
 <p class="sub"><b>Jumlah Lembaga Penerima BOSP+BOSkinerja, BPOPP, dan Revitalisasi per Jenjang (2025 &amp; 2026)</b></p>
 <table>${penerimaJenjangTableHTML()}</table>
-<p class="mut">Catatan: Realisasi anggaran tahun 2026 sementara sampai dengan bulan Oktober 2026 (baris anomali &gt;100% dikecualikan).</p>
-<table><thead><tr><th>Sumber Dana</th><th style="text-align:right">Pagu (Rp)</th><th style="text-align:right">Realisasi s.d. Okt 2026 (Rp)</th><th width="160">% Realisasi</th></tr></thead><tbody>${tblAng||'<tr><td colspan="4" align="center">Belum ada data anggaran</td></tr>'}
+<p class="mut">Catatan: Realisasi anggaran tahun 2026 sementara sampai dengan bulan November 2026 (baris anomali &gt;100% dikecualikan).</p>
+<table><thead><tr><th>Sumber Dana</th><th style="text-align:right">Pagu (Rp)</th><th style="text-align:right">Realisasi s.d. Nov 2026 (Rp)</th><th width="160">% Realisasi</th></tr></thead><tbody>${tblAng||'<tr><td colspan="4" align="center">Belum ada data anggaran</td></tr>'}
 <tr class="tot"><th>TOTAL</th><th style="text-align:right" class="num">${rpf(totP)}</th><th style="text-align:right" class="num">${rpf(totR)}</th><th>${totP?miniBar(pctAng):'-'}</th></tr></tbody></table>
 ${isFull?`<p class="sub"><b>Daftar Realisasi Anggaran 2025 &amp; 2026 per Sekolah (Per Bantuan)</b></p><table><thead>${tblAngSchHdr}</thead><tbody>${tblAngSch}</tbody></table>`:''}
 <p class="sub"><b>Status LPJ BOS/BPOPP</b></p><div class="pill-row">${pillList(ang2,'lpj')}</div>
